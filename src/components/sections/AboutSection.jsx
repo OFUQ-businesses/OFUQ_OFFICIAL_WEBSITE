@@ -4,7 +4,7 @@ import { useLanguage } from '@/context/LanguageContext'
 
 export function AboutSection() {
   const { t, dir } = useLanguage()
-  const sectionRef = useRef<HTMLElement>(null)
+  const sectionRef = useRef(null)
 
   useEffect(() => {
     const section = sectionRef.current

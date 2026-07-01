@@ -1,4 +1,3 @@
-export type Language = 'en' | 'ar'
 
 export const translations = {
   en: {
@@ -185,6 +184,5 @@ export const translations = {
       subtitle: 'ادخل إلى حساب بوابة الدقة الخاص بك',
     },
   },
-} as const
+}
 
-export type TranslationKey = typeof translations.en

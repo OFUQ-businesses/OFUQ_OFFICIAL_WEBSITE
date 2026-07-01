@@ -10,7 +10,7 @@ import { SideNav } from '@/components/nav/SideNav'
 export function Home() {
   const [showNavBrief, setShowNavBrief] = useState(false)
   const [inHero, setInHero] = useState(true)
-  const aboutRef = useRef<HTMLDivElement>(null)
+  const aboutRef = useRef(null)
 
   useEffect(() => {
     const aboutEl = document.getElementById('about')

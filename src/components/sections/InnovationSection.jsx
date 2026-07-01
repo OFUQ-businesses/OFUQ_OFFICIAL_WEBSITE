@@ -7,7 +7,7 @@ const ICONS = [Lightbulb, Rocket, Globe]
 
 export function InnovationSection() {
   const { t, dir } = useLanguage()
-  const sectionRef = useRef<HTMLElement>(null)
+  const sectionRef = useRef(null)
 
   useEffect(() => {
     const innovationAnim = animate('.innovation-card', {

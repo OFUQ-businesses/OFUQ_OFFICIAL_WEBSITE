@@ -10,16 +10,16 @@ import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 
 export function FieldDetail() {
-  const { slug } = useParams<{ slug: string }>()
+  const { slug } = useParams()
   const field = slug ? getFieldBySlug(slug) : undefined
   const { t, language, dir } = useLanguage()
-  const heroRef = useRef<HTMLDivElement>(null)
+  const heroRef = useRef(null)
 
   useEffect(() => {
     if (!heroRef.current) return
     const tl = createTimeline({ defaults: { ease: 'outExpo' } })
     tl.add('.field-hero-content', { opacity: [0, 1], translateY: [30, 0], duration: 1000 })
-    tl.add('.field-section', { opacity: [0, 1], translateY: [20, 0], duration: 800, delay: (_el: Element, i: number) => i * 100 }, '-=500')
+    tl.add('.field-section', { opacity: [0, 1], translateY: [20, 0], duration: 800, delay: (_el, i) => i * 100 }, '-=500')
     return () => { tl.pause() }
   }, [slug])
 

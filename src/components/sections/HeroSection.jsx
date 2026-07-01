@@ -7,7 +7,7 @@ import { useLanguage } from '@/context/LanguageContext'
 
 export function HeroSection() {
   const { t, dir } = useLanguage()
-  const sectionRef = useRef<HTMLElement>(null)
+  const sectionRef = useRef(null)
 
   useEffect(() => {
     const section = sectionRef.current
@@ -17,7 +17,7 @@ export function HeroSection() {
 
     tl.add('.hero-title', { opacity: [0, 1], translateY: [30, 0], duration: 1200, delay: 800 })
     tl.add('.hero-subtitle', { opacity: [0, 1], translateY: [20, 0], duration: 1000 }, '-=800')
-    tl.add('.hero-cta', { opacity: [0, 1], translateY: [15, 0], duration: 800, delay: (_el: Element, i: number) => i * 100 }, '-=600')
+    tl.add('.hero-cta', { opacity: [0, 1], translateY: [15, 0], duration: 800, delay: (_el, i) => i * 100 }, '-=600')
 
     const floatAnim = animate('.hero-orb', {
       translateY: [-8, 8],
